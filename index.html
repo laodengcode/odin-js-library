@@ -19,19 +19,19 @@
             <form id="bookForm">
                 <p>
                     <label for="name">Book Title</label>
-                    <input type="text" name="name" id="name">
+                    <input type="text" name="name" id="name" required>
                 </p>
                 <p>
                     <label for="author">Author</label>
-                    <input type="text" name="author" id="author">
+                    <input type="text" name="author" id="author" required>
                 </p>
                 <p>
                     <label for="description">Description</label>
-                    <input type="text" name="description" id="description">
+                    <input type="text" name="description" id="description" required>
                 </p>
                 <p>
                     <label for="pages">pages</label>
-                    <input type="number" name="pages" id="pages">
+                    <input type="number" name="pages" id="pages" required min="1">
                 </p>
                 <p>
                     <input type="checkbox" name="isRead" id="isRead">

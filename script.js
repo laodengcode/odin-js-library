@@ -91,8 +91,30 @@ document.getElementById('closeDialog').addEventListener('click', () => {
     addBookModal.close();
 })
 
-document.getElementById('bookForm').addEventListener('submit', (event) => {
+const form = document.getElementById('bookForm');
+
+form.addEventListener('input', (event) => {
+    const input = event.target;
+
+    input.setCustomValidity('');
+
+    if(input.validity.valueMissing) {
+        input.setCustomValidity('This field is required');
+    } else if(input.id === 'pages' && input.validity.rangeUnderflow) {
+        input.setCustomValidity('Page count must be at least 1');
+    }
+
+    input.reportValidity();
+});
+
+form.addEventListener('submit', (event) => {
     event.preventDefault();
+
+    if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+    }
+
     const name = document.getElementById('name').value;
     const author = document.getElementById('author').value;
     const description = document.getElementById('description').value;
